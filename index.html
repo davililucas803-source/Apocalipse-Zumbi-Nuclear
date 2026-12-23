@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocalipse Zumbi Nuclear</title>
+<style>
+body {
+  background: #151515;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+h1 { color: #65ff65; }
+#game {
+  background: #303b30;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px;
+}
+button {
+  padding: 15px;
+  margin: 8px;
+  font-size: 18px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h1>☢️ APOCALIPSE ZUMBI ☢️</h1>
+<div id="game">
+<h2>🧟 Sobreviva!</h2>
+<p id="status">Os zumbis estão chegando!</p>
+<h2>❤️ Vida: <span id="vida">100</span></h2>
+<h2>⭐ Pontos: <span id="pontos">0</span></h2>
+<button onclick="jogar()">🏃 Sobreviver</button>
+</div>
+<script>
+let vida = 100;
+let pontos = 0;
+
+function jogar() {
+  let perigo = Math.floor(Math.random()*25)+5;
+  vida -= perigo;
+  pontos += 10;
+  document.getElementById("vida").textContent =
+    Math.max(0, vida);
+  document.getElementById("pontos").textContent = pontos;
+
+  if (vida <= 0) {
+    document.getElementById("status").textContent =
+      "Fim de jogo! ☠️";
+  } else {
+    document.getElementById("status").textContent =
+      "Você escapou dos zumbis! 🧟";
+  }
+}
+</script>
+</body>
+</html>
